@@ -330,10 +330,12 @@ class DashboardView(BaseView):
     icon = "fa-solid fa-chart-line"
 
     def _data(self):
-        since = datetime.now(timezone.utc) - timedelta(days=13)
+        since = (datetime.now(timezone.utc) - timedelta(days=13)).replace(
+            hour=0, minute=0, second=0, microsecond=0
+        )
         with SessionLocal() as s:
             def count(model, *where):
-                return s.scalar(select(func.count()).select_from(model).where(*where))
+                return s.scalar(select(func.count()).select_from(model).where(*where)) or 0
 
             stats = {
                 "Projects": count(Project),
@@ -346,20 +348,57 @@ class DashboardView(BaseView):
                 select(ContactMessage).where(ContactMessage.is_spam.is_(False))
                 .order_by(ContactMessage.created_at.desc()).limit(5)
             ).all()
-            recent = s.scalars(
-                select(ContactMessage.created_at).where(ContactMessage.created_at >= since)
+            recent = s.execute(
+                select(ContactMessage.created_at, ContactMessage.is_spam)
+                .where(ContactMessage.created_at >= since)
             ).all()
+            skill_rows = s.execute(
+                select(Skill.category, func.count(Skill.id))
+                .group_by(Skill.category)
+                .order_by(func.count(Skill.id).desc())
+            ).all()
+            profile = s.scalar(select(Profile).limit(1))
+            health = [
+                {"label": "Profile avatar uploaded", "ok": bool(profile and profile.avatar_url)},
+                {"label": "Resume PDF uploaded", "ok": bool(profile and profile.resume_pdf_url)},
+                {"label": "OG image uploaded", "ok": bool(profile and profile.og_image_url)},
+                {"label": "Featured project set", "ok": count(Project, Project.featured.is_(True)) > 0},
+                {"label": "Experience added", "ok": count(Experience) > 0},
+                {"label": "Education added", "ok": count(Education) > 0},
+                {"label": "Social links added", "ok": count(SocialLink) > 0},
+            ]
             latest_rows = [
                 {"name": m.name, "email": m.email, "subject": m.subject,
                  "created_at": m.created_at} for m in latest
             ]
-        per_day = Counter(d.date() for d in recent)
+
+        msg_per_day = Counter(ts.date() for ts, is_spam in recent if not is_spam)
+        spam_per_day = Counter(ts.date() for ts, is_spam in recent if is_spam)
         days = [(since + timedelta(days=i)).date() for i in range(14)]
+        values = [msg_per_day.get(d, 0) for d in days]
+        spam_values = [spam_per_day.get(d, 0) for d in days]
+
+        this_week = sum(values[7:])
+        last_week = sum(values[:7])
+        week_delta = this_week - last_week
+
+        total_submissions = stats["Messages"] + stats["Spam blocked"]
+        spam_rate = round(stats["Spam blocked"] * 100 / total_submissions) if total_submissions else 0
+        health_score = round(sum(1 for h in health if h["ok"]) * 100 / len(health))
+
         return {
             "stats": stats,
             "latest": latest_rows,
             "labels": [d.strftime("%b %d") for d in days],
-            "values": [per_day.get(d, 0) for d in days],
+            "values": values,
+            "spam_values": spam_values,
+            "this_week": this_week,
+            "week_delta": week_delta,
+            "spam_rate": spam_rate,
+            "skill_labels": [cat or "Other" for cat, _ in skill_rows],
+            "skill_values": [cnt for _, cnt in skill_rows],
+            "health": health,
+            "health_score": health_score,
         }
 
     @expose("/dashboard", methods=["GET"])

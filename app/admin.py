@@ -1,6 +1,6 @@
 """SQLAdmin setup and HTTP Basic Auth guard for /admin.
 
-Uploads go to Cloudflare R2 via app.storage; the resulting public URL is
+Uploads go to Cloudflare R2 via app.utils.storage; the resulting public URL is
 stored in the (String) model column, so the public site renders it directly.
 """
 
@@ -21,8 +21,8 @@ from sqladmin import Admin, BaseView, ModelView, expose
 from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse
 
-from app.config import ADMIN_PASSWORD, ADMIN_USERNAME
-from app.db import SessionLocal, engine
+from app.core.config import ADMIN_PASSWORD, ADMIN_USERNAME
+from app.core.db import SessionLocal, engine
 from app.models import (
     Certificate,
     ContactMessage,
@@ -35,7 +35,7 @@ from app.models import (
     SocialLink,
     Testimonial,
 )
-from app.storage import upload_fileobj
+from app.utils.storage import upload_fileobj
 
 
 def _all_columns(model) -> list[str]:
@@ -43,7 +43,7 @@ def _all_columns(model) -> list[str]:
 
 class ExportMixin:
     can_export = True
-    export_types = ["json"]          # use ["json", "csv"] if you want both
+    export_types = ["json", "csv"]          # use ["json", "csv"] if you want both
 
     def __init__(self):
         # must be set before ModelView.__init__ builds its export column list

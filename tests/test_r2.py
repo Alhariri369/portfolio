@@ -12,7 +12,7 @@ pytestmark = pytest.mark.skipif(
 
 
 def test_upload_and_fetch():
-    from app.storage import upload_fileobj
+    from app.utils.storage import upload_fileobj
 
     payload = b"hello r2"
     url = upload_fileobj(io.BytesIO(payload), "uploads/pytest-smoke.txt", "text/plain")

@@ -7,7 +7,7 @@ from alembic import command
 from alembic.config import Config
 from sqlalchemy import create_engine, inspect
 
-from app.db import Base
+from app.core.db import Base
 import app.models  # noqa: F401 - ensure all models are registered on Base.metadata
 
 ALEMBIC_INI = Path(__file__).resolve().parents[1] / "alembic.ini"

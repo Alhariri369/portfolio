@@ -4,10 +4,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PYTHONPATH=/app
 
-# postgresql-client provides pg_dump for the backup container.
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends postgresql-client \
-    && rm -rf /var/lib/apt/lists/*
+# postgresql-client provides pg_dump for the backup container (disabled).
+# RUN apt-get update \
+#     && apt-get install -y --no-install-recommends postgresql-client \
+#     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 

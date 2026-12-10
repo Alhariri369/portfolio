@@ -3,9 +3,10 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+from urllib.parse import urlsplit
 
-APP_DIR = Path(__file__).resolve().parent
-BASE_DIR = APP_DIR.parent
+APP_DIR = Path(__file__).resolve().parents[1]
+BASE_DIR = Path(__file__).resolve().parents[2]
 
 # The database is remote (Neon Postgres) in production and SQLite for local dev.
 # Never hardcode credentials - they come from the environment (.env in Docker).
@@ -17,7 +18,9 @@ DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./app.db")
 #   - Docker: UPLOAD_DIR env var points to a mounted volume (e.g. /data/uploads).
 #   - Local dev: falls back to app/static/uploads.
 
+# Canonical public origin (set BASE_URL=https://hariri-dev.com in production .env).
 SITE_URL = os.getenv("BASE_URL", "https://hariri-dev.com").rstrip("/")
+CANONICAL_HOST = (urlsplit(SITE_URL).hostname or "").lower()
 
 ADMIN_USERNAME = os.getenv("ADMIN_USERNAME", "admin")
 ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "change-me")

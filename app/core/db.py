@@ -4,7 +4,7 @@ from __future__ import annotations
 from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 from sqlalchemy.pool import NullPool
-from app.config import DATABASE_URL
+from .config import DATABASE_URL
 
 # SQLite requires check_same_thread=False when used across uvicorn/test threads.
 connect_args: dict = {}

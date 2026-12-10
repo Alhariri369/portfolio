@@ -1,7 +1,7 @@
 """i18n key parity and bilingual seed content checks."""
 from __future__ import annotations
 
-from app.i18n import translations
+from app.core.i18n import translations
 
 
 def test_translation_key_parity():

@@ -7,7 +7,7 @@ from typing import Optional
 from sqlalchemy import Boolean, Column, Date, DateTime, ForeignKey, String, Table, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.db import Base
+from app.core.db import Base
 
 
 def utcnow():

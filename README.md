@@ -118,8 +118,7 @@ If `CF_ANALYTICS_TOKEN` is empty, no analytics script is rendered at all.
 docker compose up -d --build
 ```
 
-The stack starts three containers: `app` (FastAPI), `cloudflared` (tunnel), and
-`backup` (daily offsite backup to R2).
+The stack starts two containers: `app` (FastAPI) and `cloudflared` (tunnel). <!-- `backup` (daily offsite backup to R2) is disabled. -->
 
 Check that it is healthy:
 
@@ -177,6 +176,7 @@ All public content is edited in `/admin` — no code changes needed.
 
 ---
 
+<!--
 ## Backups & disaster recovery
 
 ### How backups work
@@ -236,6 +236,7 @@ tunnel. If the R2 backup contains no uploads yet, the site still works — only
 uploaded images/PDFs would be missing until the owner re-adds them.
 
 ---
+-->
 
 ## Troubleshooting
 
@@ -245,9 +246,10 @@ uploaded images/PDFs would be missing until the owner re-adds them.
 | Emails are not arriving | Confirm the Resend domain is **Verified** (SPF/DKIM records in Cloudflare DNS), the API key is set, and check the recipient's spam folder. See `docker compose logs app` for send errors. |
 | Arabic text is missing | The seed has not run (or was run against a different database). Run `docker compose exec app python -m app.seed`. |
 | Admin returns **401** | You are using the wrong Basic Auth credentials. Check `ADMIN_USERNAME` / `ADMIN_PASSWORD` in `.env` and restart the stack. |
-| Backups are failing | Check `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, and `R2_BUCKET` in `.env`. See `docker compose logs backup`. |
 | Database connection errors | Verify the Neon connection string in `DATABASE_URL` (user, password, host, dbname, `?sslmode=require`). Neon autosuspends after idle but wakes in ~1s. |
 | `/admin` uploads do not appear on the site | Uploads are stored under `/data/uploads` and served at `/uploads/<filename>`. Confirm `UPLOAD_DIR=/data/uploads` and the `./data` volume is mounted. |
+
+<!-- | Backups are failing | Check `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, and `R2_BUCKET` in `.env`. See `docker compose logs backup`. | -->
 
 ---
 

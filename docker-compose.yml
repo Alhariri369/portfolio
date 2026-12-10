@@ -21,10 +21,10 @@ services:
       - app
     restart: unless-stopped
 
-  backup:
-    build: .
-    command: python -m app.backup
-    env_file: .env
-    volumes:
-      - ./data:/data
-    restart: unless-stopped
+#   backup:
+#     build: .
+#     command: python -m app.backup
+#     env_file: .env
+#     volumes:
+#       - ./data:/data
+#     restart: unless-stopped

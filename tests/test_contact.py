@@ -7,7 +7,7 @@ from unittest.mock import patch
 import pytest
 from sqlalchemy import func, select
 
-from app.main import RATE_LIMITS
+from app.routes import RATE_LIMITS
 from app.models import ContactMessage
 
 
@@ -42,7 +42,7 @@ def test_validation_rerenders_with_errors(client):
 
 
 def test_honeypot_saves_spam_and_sends_no_email(client, session_factory):
-    with patch("app.main.send_contact_email") as send:
+    with patch("app.routes.send_contact_email") as send:
         response = client.post(
             "/contact", data=_form(website="http://spam.example"), follow_redirects=False
         )
@@ -64,7 +64,7 @@ def test_honeypot_saves_spam_and_sends_no_email(client, session_factory):
 
 
 def test_time_gate_saves_spam_and_sends_no_email(client, session_factory):
-    with patch("app.main.send_contact_email") as send:
+    with patch("app.routes.send_contact_email") as send:
         response = client.post(
             "/contact", data=_form(loaded_at=str(time.time())), follow_redirects=False
         )
@@ -82,7 +82,7 @@ def test_time_gate_saves_spam_and_sends_no_email(client, session_factory):
 
 
 def test_rate_limit_fourth_submission_returns_429(client):
-    with patch("app.main.send_contact_email"):
+    with patch("app.routes.send_contact_email"):
         statuses = [
             client.post("/contact", data=_form(), follow_redirects=False).status_code
             for _ in range(4)
@@ -91,8 +91,38 @@ def test_rate_limit_fourth_submission_returns_429(client):
     assert statuses == [303, 303, 303, 429]
 
 
+def test_rate_limit_uses_forwarded_client_ip(client):
+    with patch("app.routes.send_contact_email"):
+        ip1_statuses = [
+            client.post(
+                "/contact",
+                data=_form(),
+                headers={"x-real-ip": "203.0.113.10"},
+                follow_redirects=False,
+            ).status_code
+            for _ in range(4)
+        ]
+        ip2_status = client.post(
+            "/contact",
+            data=_form(),
+            headers={"x-real-ip": "203.0.113.20"},
+            follow_redirects=False,
+        ).status_code
+        xff_status = client.post(
+            "/contact",
+            data=_form(),
+            headers={"x-forwarded-for": "198.51.100.5, 10.0.0.1"},
+            follow_redirects=False,
+        ).status_code
+
+    assert ip1_statuses == [303, 303, 303, 429]
+    assert ip2_status == 303
+    assert xff_status == 303
+    assert "198.51.100.5" in RATE_LIMITS
+
+
 def test_valid_submission_inserts_and_sends_email(client, session_factory):
-    with patch("app.main.send_contact_email") as send:
+    with patch("app.routes.send_contact_email") as send:
         response = client.post("/contact", data=_form(), follow_redirects=False)
 
     assert response.status_code == 303

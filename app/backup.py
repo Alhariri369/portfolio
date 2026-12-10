@@ -1,10 +1,13 @@
-"""Daily offsite backup to Cloudflare R2 (run with: python -m app.backup).
+"""Not used anymore
+
+Daily offsite backup to Cloudflare R2 (run with: python -m app.backup).
 
 Runs once on start, then every 24 hours. It dumps the Postgres database with
 pg_dump, tars the dump plus the uploads directory, uploads the archive to R2,
 and prunes backups older than 30 days. When DATABASE_URL points at SQLite
 (local dev) the dump step is skipped.
 """
+'''
 from __future__ import annotations
 
 import datetime as dt
@@ -119,3 +122,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+'''

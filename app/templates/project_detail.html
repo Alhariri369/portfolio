@@ -3,7 +3,24 @@
 {% block content %}
 <article class="project-detail">
   <div class="container">
-    <a class="back-link mono" href="{{ home_path }}#projects">← {{ t('projects.back') }}</a>
+    {% set crumb_items = breadcrumbs if breadcrumbs else [
+      {"name": t('breadcrumb.home'), "url": home_path},
+      {"name": t('breadcrumb.projects'), "url": home_path ~ '#projects'},
+      {"name": pick(project, 'title'), "url": ""}
+    ] %}
+    <nav class="breadcrumb mono" aria-label="{{ t('breadcrumb.label') }}">
+      <ol class="breadcrumb-list">
+        {% for crumb in crumb_items %}
+          {% if loop.last or not crumb.url %}
+            <li aria-current="page">{{ crumb.name }}</li>
+          {% else %}
+            <li><a href="{{ crumb.url }}">{{ crumb.name }}</a></li>
+          {% endif %}
+        {% endfor %}
+      </ol>
+    </nav>
+
+    <a class="back-link mono" href="{{ home_path }}#projects"><span aria-hidden="true">{{ '→' if lang == 'ar' else '←' }}</span> {{ t('projects.back') }}</a>
 
     <header class="project-header">
       <div class="project-meta">
@@ -30,13 +47,21 @@
       <div class="project-gallery">
         {% for image in project.images %}
           <figure class="project-figure">
-            <img src="{{ asset_url(image.url) }}" alt="{{ pick(image, 'alt') }}" width="1280" height="720" loading="lazy">
+            <img
+              src="{{ asset_url(image.url) }}"
+              alt="{{ pick(image, 'alt') or pick(project, 'title') }}"
+              width="1280"
+              height="720"
+              {% if loop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
+              decoding="async"
+            >
           </figure>
         {% endfor %}
       </div>
     {% endif %}
 
-    <div class="project-description">
+    <section class="project-description" aria-labelledby="project-overview-heading">
+      <h2 id="project-overview-heading" class="project-subheading">{{ t('projects.overview') }}</h2>
       {% set lines = (pick(project, 'description') or '').split('\n') | select | list %}
       {% if lines and lines[0].startswith('- ') %}
         <ul class="bullets">
@@ -45,7 +70,27 @@
       {% else %}
         {% for line in lines %}<p>{{ line }}</p>{% endfor %}
       {% endif %}
-    </div>
+    </section>
+
+    {% if related_projects %}
+      <section class="project-related" aria-labelledby="more-projects-heading">
+        <h2 id="more-projects-heading" class="project-subheading">{{ t('projects.more_projects') }}</h2>
+        <div class="related-grid">
+          {% for other in related_projects %}
+            <article class="related-card">
+              <h3 class="related-title"><a href="{{ project_url(other.slug) }}">{{ pick(other, 'title') }}</a></h3>
+              <p class="related-summary">{{ pick(other, 'summary') }}</p>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+
+    <section class="project-cta">
+      <h2 class="project-cta-title">{{ t('projects.cta_heading') }}</h2>
+      <p class="project-cta-text">{{ t('projects.cta_text') }}</p>
+      <a class="btn btn--primary" href="{{ home_path }}#contact">{{ t('projects.cta_button') }}</a>
+    </section>
   </div>
 </article>
 {% endblock %}

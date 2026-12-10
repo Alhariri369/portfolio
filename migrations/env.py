@@ -6,7 +6,7 @@ from logging.config import fileConfig
 from alembic import context
 from sqlalchemy import create_engine, pool
 
-from app.db import Base
+from app.core.db import Base
 import app.models  # noqa: F401 - register all ORM models on Base.metadata
 
 # Alembic Config object providing access to values in alembic.ini.

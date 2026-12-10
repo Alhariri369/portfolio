@@ -20,7 +20,7 @@ import pytest  # noqa: E402
 from sqlalchemy import create_engine  # noqa: E402
 from sqlalchemy.orm import sessionmaker  # noqa: E402
 
-from app.db import Base  # noqa: E402
+from app.core.db import Base, get_db  # noqa: E402
 
 
 @pytest.fixture
@@ -42,7 +42,7 @@ def session_factory(engine):
 def client(engine, session_factory):
     from fastapi.testclient import TestClient
 
-    from app.main import app, get_db
+    from app.main import app
 
     def override():
         db = session_factory()

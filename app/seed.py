@@ -10,7 +10,7 @@ from datetime import date
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.db import Base, SessionLocal, engine
+from app.core.db import Base, SessionLocal, engine
 from app.models import (
     Certificate,
     Education,
@@ -25,13 +25,14 @@ from app.models import (
 # idiomatic *_ar counterpart.
 SEED: dict = {
     "profile": {
-        "name": "Mohammed Alhariri",
+        "name_en": "Mohammed Alhariri",
+        "name_ar": "محمد الحريري",
         "title_en": "Backend Developer",
-        "title_ar": "مطوّر خلفية",
+        "title_ar": "مطوّر أنظمة خلفية",
         "tagline_en": "Backend Developer and Information Technology graduate focused on Python, FastAPI, and database management.",
-        "tagline_ar": "مطوّر خلفية وخريج تقنية معلومات، تركيزي على بايثون وFastAPI وإدارة قواعد البيانات.",
+        "tagline_ar": "مطوّر أنظمة خلفية وخريج تقنية معلومات، تركيزي على بايثون وFastAPI وإدارة قواعد البيانات.",
         "summary_en": "Backend developer focused on Python, FastAPI, and database-driven applications. I build and ship web APIs end-to-end, from data modeling to deployment, with an emphasis on clean code and reliability.",
-        "summary_ar": "مطوّر خلفية متخصص في بايثون وFastAPI والتطبيقات المعتمدة على قواعد البيانات. أبني الواجهات البرمجية وأطلقها من مرحلة نمذجة البيانات حتى النشر، مع التركيز على الكود النظيف والموثوقية العالية.",
+        "summary_ar": "مطوّر أنظمة خلفية متخصص في بايثون وFastAPI والتطبيقات المعتمدة على قواعد البيانات. أبني الواجهات البرمجية وأطلقها من مرحلة نمذجة البيانات حتى النشر، مع التركيز على الكود النظيف والموثوقية العالية.",
         "location_en": "Yemen",
         "location_ar": "اليمن",
         "email": "moh.alhariri369@gmail.com",
@@ -61,7 +62,7 @@ SEED: dict = {
     "experiences": [
         {
             "role_en": "Freelance Backend Developer",
-            "role_ar": "مطوّر خلفية مستقل",
+            "role_ar": "مطوّر أنظمة خلفية مستقل",
             "company_en": "Durrat Tarim",
             "company_ar": "درة تريم",
             "location_en": "Tarim, Yemen",
@@ -75,7 +76,7 @@ SEED: dict = {
         },
         {
             "role_en": "Backend Developer",
-            "role_ar": "مطوّر خلفية",
+            "role_ar": "مطوّر أنظمة خلفية",
             "company_en": "Seiyun University",
             "company_ar": "جامعة سيئون",
             "location_en": "Seiyun, Yemen",

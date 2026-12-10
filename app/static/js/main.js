@@ -13,7 +13,6 @@
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var reveal = document.querySelectorAll(".reveal");
   if (reduced || !("IntersectionObserver" in window)) {
-    reveal.forEach(function (el) { el.classList.add("is-visible"); });
     return;
   }
 
@@ -26,5 +25,11 @@
     });
   }, { threshold: 0.12 });
 
-  reveal.forEach(function (el) { io.observe(el); });
+  var vh = window.innerHeight || document.documentElement.clientHeight;
+  reveal.forEach(function (el) {
+    if (el.getBoundingClientRect().top > vh * 0.95) {
+      el.classList.add("reveal--pending");
+      io.observe(el);
+    }
+  });
 })();

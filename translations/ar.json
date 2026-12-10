@@ -1,6 +1,8 @@
 {
-  "meta.title": "محمد الحريري — مطوّر خلفيات",
-  "meta.description": "الموقع الشخصي لمحمد الحريري، مطوّر خلفيات متخصص في بايثون وFastAPI والتطبيقات المعتمدة على قواعد البيانات.",
+  "meta.title": "محمد الحريري | مطوّر أنظمة خلفية Python وFastAPI",
+  "meta.description": "مطوّر أنظمة خلفية ثنائي اللغة متخصص في Python وFastAPI وDjango وقواعد بيانات PostgreSQL والبحث الدلالي بالذكاء الاصطناعي. تصفح المشاريع وتواصل للعمل.",
+  "brand.home_label": "Hariri-dev الرئيسية",
+  "og.image_alt": "محمد الحريري - معرض أعمال مطوّر أنظمة خلفية باستخدام Python وFastAPI وDjango",
 
   "nav.about": "نبذة عني",
   "nav.skills": "المهارات",
@@ -36,6 +38,22 @@
   "projects.back": "العودة إلى المشاريع",
   "projects.repo": "الكود المصدري",
   "projects.live": "الموقع المباشر",
+  "projects.overview": "البنية التقنية وأبرز النتائج",
+  "projects.more_projects": "مشاريع أخرى",
+  "projects.cta_heading": "هل تحتاج إلى بناء نظام خلفي موثوق؟",
+  "projects.cta_text": "أبني واجهات برمجية إنتاجية بـ FastAPI وDjango وقواعد بيانات PostgreSQL وتطبيقات ويب ثنائية اللغة.",
+  "projects.cta_button": "تواصل معي",
+
+  "breadcrumb.label": "مسار التنقل",
+  "breadcrumb.home": "الرئيسية",
+  "breadcrumb.projects": "المشاريع",
+
+  "skill_cat.languages": "لغات البرمجة",
+  "skill_cat.frameworks": "أطر العمل",
+  "skill_cat.templating": "محركات القوالب",
+  "skill_cat.data": "البيانات وقواعد البيانات",
+  "skill_cat.ai_vector_search": "الذكاء الاصطناعي والبحث الدلالي",
+  "skill_cat.devops": "النشر والعمليات (DevOps)",
 
   "experience.present": "حتى الآن",
   "certificates.view": "عرض الشهادة",
@@ -67,5 +85,6 @@
   "errors.back_home": "العودة إلى الرئيسية",
 
   "footer.rights": "جميع الحقوق محفوظة.",
-  "footer.built_with": "مبني باستخدام FastAPI وPostgreSQL."
+  "footer.built_with": "مبني باستخدام FastAPI وPostgreSQL.",
+  "footer.llms": "LLMs.txt"
 }

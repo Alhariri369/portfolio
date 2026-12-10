@@ -6,14 +6,16 @@ import json
 import logging
 from pathlib import Path
 
+from jinja2 import Undefined
+
 logger = logging.getLogger(__name__)
 
-TRANSLATIONS_DIR = Path(__file__).resolve().parent.parent / "translations"
+TRANSLATIONS_DIR = Path(__file__).resolve().parents[2] / "translations"
 
 translations: dict[str, dict[str, str]] = {"en": {}, "ar": {}}
 
-# Language for the current request. Set by the middleware/render helper so the
-# Jinja globals t() and pick() know which language to use.
+# Language for the current request. Set by middleware so Jinja globals
+# t() and pick() know which language to use.
 _current_lang = contextvars.ContextVar("portfolio_lang", default="en")
 
 
@@ -46,9 +48,15 @@ def translate(key: str, lang: str = "en") -> str:
     return table[key]
 
 
+def translate_optional(key: str, lang: str = "en", default: str = "") -> str:
+    """Return a UI string if present, otherwise return `default` without warning."""
+    table = translations.get(lang) or {}
+    return table.get(key, default)
+
+
 def pick_localized(obj, field: str, lang: str) -> str:
     """Pick `field_{lang}` off an object, falling back to English."""
-    if obj is None:
+    if obj is None or isinstance(obj, Undefined):
         return ""
     value = getattr(obj, f"{field}_{lang}", None)
     if value is None or value == "":

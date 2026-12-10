@@ -19,7 +19,7 @@
     {% endif %}
     <div class="container hero-inner">
       {% if profile and profile.avatar_url %}
-        <img class="hero-avatar" src="{{ asset_url(profile.avatar_url) }}" alt="{{ display_name }}" width="120" height="120">
+        <img class="hero-avatar" src="{{ asset_url(profile.avatar_url) }}" alt="{{ display_name }}" width="120" height="120" fetchpriority="high" decoding="async">
       {% else %}
         <div class="hero-avatar hero-avatar--placeholder" aria-hidden="true">{{ display_name[:1] }}</div>
       {% endif %}
@@ -62,8 +62,10 @@
       </div>
       <div class="skills-grid">
         {% for category, skills in skills_by_category.items() %}
+          {% set cat_key = 'skill_cat.' ~ (category | lower | replace(' / ', '_') | replace('/', '_') | replace(' ', '_')) %}
+          {% set cat_label = t(cat_key) %}
           <div class="skill-group">
-            <h3 class="skill-category mono">{{ category }}</h3>
+            <h3 class="skill-category mono">{{ cat_label if cat_label != cat_key else category }}</h3>
             <ul class="chip-list">
               {% for skill in skills %}<li class="chip">{{ pick(skill, 'name') }}</li>{% endfor %}
             </ul>
@@ -128,7 +130,7 @@
               <p class="cert-meta mono">{{ pick(cert, 'issuer') }}{% if cert.issue_date %} · {{ cert.issue_date.year }}{% endif %}</p>
             </div>
             {% if cert.url %}
-              <a class="btn btn--small" href="{{ cert.url }}" target="_blank" rel="noopener">{{ t('certificates.view') }}</a>
+              <a class="btn btn--small" href="{{ cert.url }}" target="_blank" rel="noopener" aria-label="{{ t('certificates.view') }}: {{ pick(cert, 'name') }}">{{ t('certificates.view') }}</a>
             {% endif %}
           </li>
         {% endfor %}
@@ -146,8 +148,8 @@
           {% set image = project.images | first %}
           <article class="project-card">
             {% if image %}
-              <a class="project-thumb" href="{{ project_url(project.slug) }}">
-                <img src="{{ asset_url(image.url) }}" alt="{{ pick(image, 'alt') }}" width="640" height="360" loading="lazy">
+              <a class="project-thumb" href="{{ project_url(project.slug) }}" tabindex="-1" aria-hidden="true">
+                <img src="{{ asset_url(image.url) }}" alt="{{ pick(image, 'alt') or pick(project, 'title') }}" width="640" height="360" loading="lazy" decoding="async">
               </a>
             {% endif %}
             <div class="project-body">
@@ -193,6 +195,7 @@
     <div class="container">
       <div class="section-head">
         <h2 class="section-title">{{ t('contact.title') }}</h2>
+        <p class="contact-intro">{{ t('contact.intro') }}</p>
       </div>
 
       {% if sent %}
@@ -212,25 +215,25 @@
 
           <div class="field">
             <label for="name">{{ t('contact.name') }}</label>
-            <input id="name" name="name" type="text" value="{{ form_data.get('name', '') }}" required maxlength="100" {% if 'name' in form_errors %}aria-invalid="true" class="is-invalid"{% endif %}>
+            <input id="name" name="name" type="text" value="{{ form_data.get('name', '') }}" placeholder="{{ t('contact.name_placeholder') }}" required maxlength="100" {% if 'name' in form_errors %}aria-invalid="true" class="is-invalid"{% endif %}>
             {% if 'name' in form_errors %}<p class="field-error">{{ t(form_errors['name']) }}</p>{% endif %}
           </div>
 
           <div class="field">
             <label for="email">{{ t('contact.email') }}</label>
-            <input id="email" name="email" type="email" value="{{ form_data.get('email', '') }}" required maxlength="254" {% if 'email' in form_errors %}aria-invalid="true" class="is-invalid"{% endif %}>
+            <input id="email" name="email" type="email" value="{{ form_data.get('email', '') }}" placeholder="{{ t('contact.email_placeholder') }}" required maxlength="254" {% if 'email' in form_errors %}aria-invalid="true" class="is-invalid"{% endif %}>
             {% if 'email' in form_errors %}<p class="field-error">{{ t(form_errors['email']) }}</p>{% endif %}
           </div>
 
           <div class="field">
             <label for="subject">{{ t('contact.subject') }}</label>
-            <input id="subject" name="subject" type="text" value="{{ form_data.get('subject', '') }}" maxlength="200" {% if 'subject' in form_errors %}aria-invalid="true" class="is-invalid"{% endif %}>
+            <input id="subject" name="subject" type="text" value="{{ form_data.get('subject', '') }}" placeholder="{{ t('contact.subject_placeholder') }}" maxlength="200" {% if 'subject' in form_errors %}aria-invalid="true" class="is-invalid"{% endif %}>
             {% if 'subject' in form_errors %}<p class="field-error">{{ t(form_errors['subject']) }}</p>{% endif %}
           </div>
 
           <div class="field">
             <label for="message">{{ t('contact.message') }}</label>
-            <textarea id="message" name="message" rows="6" required maxlength="5000" {% if 'message' in form_errors %}aria-invalid="true" class="is-invalid"{% endif %}>{{ form_data.get('message', '') }}</textarea>
+            <textarea id="message" name="message" rows="6" placeholder="{{ t('contact.message_placeholder') }}" required maxlength="5000" {% if 'message' in form_errors %}aria-invalid="true" class="is-invalid"{% endif %}>{{ form_data.get('message', '') }}</textarea>
             {% if 'message' in form_errors %}<p class="field-error">{{ t(form_errors['message']) }}</p>{% endif %}
           </div>
 
@@ -242,7 +245,7 @@
           <ul class="contact-links">
             {% if profile and profile.email %}<li><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></li>{% endif %}
             {% if profile and profile.phone %}<li><a href="tel:{{ profile.phone }}">{{ profile.phone }}</a></li>{% endif %}
-            {% for link in socials %}<li><a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.platform }}</a></li>{% endfor %}
+            {% for link in socials %}<li><a href="{{ link.url }}" target="_blank" rel="me noopener">{{ link.platform }}</a></li>{% endfor %}
           </ul>
         </aside>
       </div>

@@ -1,6 +1,8 @@
 {
-  "meta.title": "Mohammed Alhariri — Backend Developer",
-  "meta.description": "Portfolio of Mohammed Alhariri, a backend developer focused on Python, FastAPI, and database-driven applications.",
+  "meta.title": "Mohammed Alhariri | Python & FastAPI Backend Developer",
+  "meta.description": "Bilingual Python backend developer building production FastAPI & Django APIs, PostgreSQL systems, and CPU-budget AI vector search. View projects or hire me.",
+  "brand.home_label": "Hariri-dev Home",
+  "og.image_alt": "Mohammed Alhariri - Python, FastAPI & Django Backend Developer Portfolio",
 
   "nav.about": "About",
   "nav.skills": "Skills",
@@ -36,6 +38,22 @@
   "projects.back": "Back to projects",
   "projects.repo": "Source code",
   "projects.live": "Live site",
+  "projects.overview": "Architecture & Key Results",
+  "projects.more_projects": "More Projects",
+  "projects.cta_heading": "Need a backend system built to last?",
+  "projects.cta_text": "I build production FastAPI and Django APIs, PostgreSQL data layers, and bilingual web apps.",
+  "projects.cta_button": "Get in touch",
+
+  "breadcrumb.label": "Breadcrumb",
+  "breadcrumb.home": "Home",
+  "breadcrumb.projects": "Projects",
+
+  "skill_cat.languages": "Languages",
+  "skill_cat.frameworks": "Frameworks",
+  "skill_cat.templating": "Templating",
+  "skill_cat.data": "Data",
+  "skill_cat.ai_vector_search": "AI / Vector search",
+  "skill_cat.devops": "DevOps",
 
   "experience.present": "Present",
   "certificates.view": "View certificate",
@@ -67,5 +85,6 @@
   "errors.back_home": "Back to home",
 
   "footer.rights": "All rights reserved.",
-  "footer.built_with": "Built with FastAPI and PostgreSQL."
+  "footer.built_with": "Built with FastAPI and PostgreSQL.",
+  "footer.llms": "LLMs.txt"
 }

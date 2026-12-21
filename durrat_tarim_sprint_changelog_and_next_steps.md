@@ -18,9 +18,10 @@ Before this sprint, a full read-only audit of `durrat_tarim_django`, `portfolio`
 
 ## 1. Completed Changes — `durrat_tarim_django`
 
-**Local commit:** `7de3fa1` on branch `dev/integration` (**NOT pushed yet** — awaiting your confirmation & env check).
-**Diff summary:** `29 files changed, 340 insertions(+), 3773 deletions(-)`.
-`dev/integration` is now **5 commits ahead** of `origin/dev/integration` (4 prior UI commits + `7de3fa1`).
+**Local commits:** `7de3fa1` (previously pushed to `origin/dev/integration`) and `e8059d6` on branch `dev/integration` (**NOT pushed yet** — awaiting your confirmation & env check).
+**Diff summary (`7de3fa1`):** `29 files changed, 340 insertions(+), 3773 deletions(-)`.
+**Diff summary (`e8059d6`):** `21 files changed, 1515 insertions(+), 23 deletions(-)`.
+`dev/integration` is now **1 commit ahead** of `origin/dev/integration` (`e8059d6`).
 
 ### Launch-Blocking Fixes
 - **Yemeni & Saudi mobile validation (`support/forms.py`, `support/tests.py`)**
@@ -67,7 +68,25 @@ Before this sprint, a full read-only audit of `durrat_tarim_django`, `portfolio`
 - `uv run python manage.py makemigrations --check --dry-run` -> **No changes detected**
 - `uv run python manage.py check` -> **0 issues**
 - `DJANGO_DEBUG=False uv run python manage.py check --deploy` -> **0 issues**
-- `uv run python manage.py test -v 1` -> **337 / 337 passed (`342.110s`)**
+- `uv run python manage.py test -v 1` -> **348 / 348 passed** (337 pre-dashboard + 11 new dashboard/ErrorLog tests; final `dashboard` suite **19 / 19 OK in `46.374s`** after fixing `Replace(..., output_field=TextField())`)
+
+### Built-In Observability, Release Log & `/dashboard/logs/` (`e8059d6`)
+- **`ErrorLog` model, migration & admin (`dashboard/models.py`, `dashboard/migrations/0001_initial.py`, `dashboard/admin.py`)**
+  - UUID PK (`short_code` = first 8 uppercase hex chars), `status_code`, `exception_type`, `message`, `traceback`, `method`, `path`, scrubbed `query_params`, nullable `user` FK + `user_email_snapshot`, `ip_address`, `user_agent`, `resolved`, composite indexes.
+  - Read-only Django Admin (`has_add_permission = False`) with `mark_resolved` / `mark_unresolved` bulk actions.
+- **Fail-safe 5xx logging (`dashboard/error_logging.py`, `dashboard/middleware.py`, `durrat_tarim/views.py`, `durrat_tarim/urls.py`, `templates/500.html`)**
+  - `scrub_query_params()` / `scrub_text()` redact sensitive keys and `Bearer`/key=value secrets before storage.
+  - Logs `error_id` + details to `stdout` **first** so correlation IDs survive PostgreSQL outages; wraps `ErrorLog.objects.create()` in `try/except` and deduplicates per request.
+  - `ErrorLoggingMiddleware` captures unhandled 5xx exceptions (ignores `Http404`, `PermissionDenied`, `SuspiciousOperation`).
+  - `handler500 = "durrat_tarim.views.error_500"` renders standalone `500.html` without calling DB-touching context processors, displays copyable UUID, and sets `X-Error-ID` header.
+- **Upgraded `/dashboard/` & dedicated `/dashboard/logs/` (`dashboard/changelog.py`, `dashboard/views.py`, `dashboard/urls.py`, `templates/dashboard/index.html`, `templates/dashboard/logs.html`)**
+  - Curated Arabic `RELEASE_LOG` (v1.0–v1.4) + runtime `build_info` badge (Django version, environment, `VERCEL_GIT_COMMIT_SHA[:7]`).
+  - Dashboard cards for unresolved 5xx error badge, latest 5 errors, and latest 8 staff `LogEntry` actions.
+  - Dedicated staff-only `/dashboard/logs/` with `errors` tab (UUID prefix/full search via hyphen-stripped `Replace(Cast(...), output_field=TextField())`, error type, user email, status, date range, pagination, expandable tracebacks, POST-only resolve toggle with open-redirect guard) and `activity` tab (`LogEntry` filters for action, model, user, text, date range).
+- **Maintenance command (`dashboard/management/commands/prune_error_logs.py`)**
+  - Supports `--days` (default `30`, min `1`), `--resolved-only`, and `--dry-run`.
+- **Docs & CSS**
+  - Updated `README.md` and rebuilt `static/css/output.css` (`tailwindcss v4.3.3`, `1s`).
 
 ---
 
@@ -100,14 +119,15 @@ Confirm these keys are set and non-empty in Vercel project `durrat_tarim`:
 Once env vars are confirmed, run:
 
 ```powershell
-# 1. Push dev/integration (includes 4 UI commits + 7de3fa1)
+# 1. Push dev/integration (includes e8059d6 dashboard logs & migration)
 git -C e:\Git_files\durrat_tarim_django push origin dev/integration
 
 # 2. Test preview deployment at https://dev.durrattarim.com
 #    Check: home, categories, product grid, contact form with Yemeni phone,
-#    POST logout button, password reset link, Arabic auth error messages.
+#    POST logout button, password reset link, Arabic auth error messages,
+#    /dashboard/ release log + build SHA badge, and /dashboard/logs/ tabs & filters.
 
-# 3. Merge into main and push (triggers CI Release Gate + migrate-prod)
+# 3. Merge into main and push (triggers CI Release Gate + migrate-prod -> creates error_logs + runs harden_postgres_rls)
 git -C e:\Git_files\durrat_tarim_django checkout main
 git -C e:\Git_files\durrat_tarim_django merge --no-ff dev/integration
 git -C e:\Git_files\durrat_tarim_django push origin main

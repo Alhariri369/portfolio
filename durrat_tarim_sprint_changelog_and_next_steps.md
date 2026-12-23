@@ -1,91 +1,196 @@
-# Job-Readiness Plan & Durrat Tarim Closure
+# Phone-Ready Job-Search Playbook & Next Steps
 
-> Single source of truth for what is done and what to execute next (mobile-friendly on GitHub).
-> Updated: 2026-12-22
+> Built to read and execute straight from your phone while at work — zero laptop needed for Tasks 1–5.
+> Updated: 2026-12-23
 
 ---
 
 ## Current Status
 
-- **`durrat_tarim_django` is DONE, merged to `main`, live at `https://durrattarim.com`, and closed.** Do not add features or spend more dev cycles on it.
-- **Core Rule:** Build **0 new projects** until Steps 1–4 are complete and **50–80 targeted applications** are sent.
-- **Why applications stalled before:** Packaging and visibility gaps (your #1 CV project is private on GitHub, top repos have blank descriptions, CVs omit live/portfolio/LinkedIn links and key ATS terms), not lack of engineering ability.
+- **`durrat-tarim-django` — DONE & CLOSED:** Merged to `main`, live at `https://durrattarim.com`, 348/348 tests passing, repo cleaned to 159 tracked files and 61-line README. Do not spend more dev time on it.
+- **`graduation_ideas_analyzer` — DONE & PUSHED (`18a2e6c`):** Cleaned, untracked `.err`/`papers.db`/`vector_index.faiss`/`.vscode/`, added `.env.example`, fixed 5 small bugs (sync schema, dead stub, debug print, offline fail-fast, SQLAlchemy upsert refresh), rewrote README, **20/20 offline tests passing**, pushed to `https://github.com/Alhariri369/graduation_ideas_analyzer`. Older April 2026 PyTorch repo (`idea_management_system_backend`) stays private.
+- **`portfolio/app/seed.py` — UPDATED & PUSHED:** Both `durrat-tarim-retail-app` and `graduation-projects-platform` are now featured with live/repo URLs and accurate skills.
+- **GitHub Repo Cleanup — DONE:**
+  - Updated descriptions, live URLs, and topics on `durrat-tarim-django`, `graduation_ideas_analyzer`, and `portfolio`.
+  - Privatized **11 homework/beginner repos** (`flutter_homeworks`, `bottom_navbar_homework`, `bottom_navigation_bar_homework`, `textfield_homework`, `cv_homework`, `auto_clicker`, `Number_guessing_game`, `simple_game_js`, `To-Do-App`, `leon_template`, `prison-System`). Public repo count dropped from **24 to 13**.
+  - **One small manual item left:** the CLI token lacked GitHub's `user` scope, so paste your Name/Bio/Website/Location manually on your phone in Task 1 below (takes 1 minute).
+- **Core Rule:** Build **0 new projects** until Tasks 1–5 + the quick laptop wrap-up are done and **50–80 targeted applications** are sent.
 
 ---
 
-## The Plan (5 Steps, In Order)
+## Phone-Only Checklist (Do While Idle at Work)
 
-### Step 1 — Audit & Publish `idea-management-system-backend` (Day 1)
-Your #1 CV backend project is currently **private** on GitHub, so recruiters and engineers cannot inspect it.
+### Task 1 — Finish GitHub Profile & Pin Top 3 (3 min)
 
-- [ ] Inspect `E:\Git_files\idea-management-system-backend` for secrets, API keys, and tracked local/binary files (`papers.db`, `vector_index.faiss`, `.env`, `.err`).
-- [ ] Untrack any sensitive or generated files and add them to `.gitignore` (scrub git history only if real secrets were ever committed).
-- [ ] Check basic endpoint/auth safety and write a concise, recruiter-friendly `README.md` (stack, architecture, local setup, key backend highlights).
-- [ ] Switch `Alhariri369/idea-management-system-backend` from **Private** to **Public** on GitHub.
+Open `https://github.com/settings/profile` and paste these exact values (the CLI token couldn't edit user profile fields without the `user` scope):
 
-### Step 2 — Clean Up GitHub Profile (Day 1, ~20 min)
-Make your GitHub profile signal a focused backend engineer within 5 seconds.
+- **Name:** `Mohammed Alhariri`
+- **Bio:**
+  ```text
+  Backend Developer | Python, FastAPI, Django, PostgreSQL, Docker | Building production APIs & data-driven systems
+  ```
+- **URL:** `https://hariri-dev.com`
+- **Location:** `Yemen (Open to Remote / MENA)`
 
-- [ ] Add crisp 1-line descriptions and live homepage URLs to:
-  - `durrat-tarim-django` (`https://durrattarim.com`)
-  - `idea-management-system-backend`
-  - `portfolio` (`https://hariri-dev.com`)
-- [ ] Pin those exact 3 repositories at the top of your GitHub profile.
-- [ ] Privatize or archive the 12+ noisy homework/tutorial repos (`cv_homework`, `auto_clicker`, `Number_gue...`, duplicate `bottom_nav`, etc.).
+Then open `https://github.com/Alhariri369` -> **Customize your pins** -> pin **ONLY** these 3 repos:
+- [ ] `durrat-tarim-django`
+- [ ] `graduation_ideas_analyzer`
+- [ ] `portfolio`
 
-### Step 3 — Refresh Live Portfolio at `hariri-dev.com` (Day 1–2, ~30 min)
-The updated `app/seed.py` (featured bilingual Durrat Tarim showcase + 9 skills + links) is already pushed to `origin/main`. Sync the live server and add visuals.
+Optional 2-minute cleanup review — these 10 repos are still public; flip any you don't want recruiters seeing to **Private** (Repo -> Settings -> Danger Zone -> Change visibility):
+- Non-fork side/practice repos: `shopify`, `django_quiz`, `MyPersonalJournal`, `GitHub-User-Activity`, `Movie_host`, `idea_management_system`, `retail_sales_analyses`, `url_shortener`
+- Forks: `full-stack-fastapi-template`, `project-based-learning`
 
-- [ ] On the production server, re-seed the DB:
+---
+
+### Task 2 — Upgrade Your LinkedIn Profile (15–20 min, Copy-Paste Ready)
+
+- [ ] **Headline** (copy-paste):
+  ```text
+  Backend Developer | Python, FastAPI, Django, PostgreSQL, Docker | Building Production APIs & Data-Driven Systems
+  ```
+
+- [ ] **About** (copy-paste):
+  ```text
+  Backend Developer and IT graduate focused on Python, FastAPI, Django, PostgreSQL, and Docker. I build, test, and ship APIs and database-driven web platforms end-to-end.
+
+  Recent shipped work:
+  • Durrat Tarim (durrattarim.com): Production Arabic-first RTL Django 6 e-commerce catalog & WhatsApp concierge storefront with Supabase PostgreSQL (RLS hardened), dual SAR/YER pricing, fail-safe 5xx UUID error logging, GitHub Actions CI/CD, and 348 automated tests.
+  • Multilingual Research Idea Validator (github.com/Alhariri369/graduation_ideas_analyzer): Async FastAPI backend with INT8-quantized ONNX MiniLM embeddings fitting under 1 GB RAM, FAISS + SQLite + Supabase sync, Gemini fallback, and k6 load tests (300 concurrent reads / 10 writes).
+
+  Portfolio: https://hariri-dev.com | GitHub: https://github.com/Alhariri369
+  Open to remote & MENA Backend / Python / Django / FastAPI roles.
+  ```
+
+- [ ] **Featured Section** — add these 4 links:
+  - `https://hariri-dev.com`
+  - `https://durrattarim.com`
+  - `https://github.com/Alhariri369/durrat-tarim-django`
+  - `https://github.com/Alhariri369/graduation_ideas_analyzer`
+
+- [ ] **Experience: Freelance Backend Developer — Durrat Tarim** (copy-paste):
+  ```text
+  - Built and deployed an Arabic-first RTL e-commerce catalog and WhatsApp concierge storefront (durrattarim.com) using Django 6.0, Supabase PostgreSQL, Tailwind CSS v4, ImageKit CDN, and Resend.
+  - Engineered a recursive-CTE hierarchical category tree, Decimal SAR-to-YER dual-currency pricing, Arabic search normalization, Google OAuth/verified email auth with rate limiting, and fail-safe 5xx UUID error logging with a staff /dashboard/logs/ panel.
+  - Automated PostgreSQL RLS hardening, GitHub Actions CI release gates (Ruff, deploy checks, 348 automated tests), and production migrations.
+  ```
+
+- [ ] **Experience: Backend Developer — Seiyun University** (copy-paste):
+  ```text
+  - Built the async FastAPI backend for a multilingual graduation-project proposal validator and archive using SQLAlchemy 2.0, Pydantic v2, Supabase, and SQLite caching.
+  - Quantized multilingual MiniLM (ONNX) to INT8 with light-embed/onnxruntime to remove PyTorch bloat and fit Railway's 1 GB RAM limit, paired with FAISS cosine similarity search and Gemini keyword/embedding support.
+  - Load-tested with k6 (300 concurrent validators and 300-read / 10-write mixed load) and added runtime timing/RSS metrics plus offline unit and API contract tests.
+  ```
+
+- [ ] **Top Skills** (add in this order so ATS/recruiter search hits them):
+  `Python`, `FastAPI`, `Django`, `PostgreSQL`, `SQL`, `REST APIs`, `Docker`, `SQLAlchemy`, `CI/CD`, `GitHub Actions`, `pytest`, `Supabase`, `FAISS`
+
+- [ ] **Open to Work (Recruiters only):**
+  - Titles: `Backend Developer`, `Python Developer`, `Django Developer`, `FastAPI Developer`, `Junior Software Engineer`
+  - Locations: Remote + Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Egypt, Jordan, Worldwide Remote
+
+---
+
+### Task 3 — Upload Durrat Tarim Screenshots to `hariri-dev.com/admin` (10 min)
+
+- [ ] Open `https://durrattarim.com` on your phone (desktop view if possible for cleaner aspect ratio) and save 3–4 screenshots:
+  1. Storefront home & hero banner
+  2. Category hierarchy & compact product grid
+  3. Product detail page (SAR/YER pricing + WhatsApp CTA)
+  4. Staff `/dashboard/` release log or `/dashboard/logs/` error panel (if logged in)
+- [ ] Open `https://hariri-dev.com/admin` -> **Project Images** -> upload each under `durrat-tarim-retail-app` with these captions/alt texts:
+  1. EN: `RTL Arabic storefront homepage and hero banner` | AR: `الصفحة الرئيسية لمتجر درة تريم بواجهة عربية RTL`
+  2. EN: `Hierarchical categories and compact product grid` | AR: `شجرة التصنيفات الهرمية وشبكة المنتجات`
+  3. EN: `Product detail page with SAR/YER pricing and WhatsApp checkout CTA` | AR: `صفحة تفاصيل المنتج مع التسعير المزدوج والطلب عبر واتساب`
+  4. EN: `Staff observability dashboard with release log and 5xx error UUID tracking` | AR: `لوحة مراقبة الأخطاء وسجل الإصدارات للإدارة`
+
+---
+
+### Task 4 — Set Up Job Alerts & Bookmark 15–20 Roles (15 min)
+
+- [ ] Save daily alerts on **LinkedIn**, **Indeed**, **Wuzzuf**, **Wellfound**, **RemoteOK**, and **Himalayas** using these searches:
+  - `Python (FastAPI OR Django) Backend Remote`
+  - `Junior Backend Developer Python`
+  - `Django PostgreSQL Remote`
+  - `FastAPI Python Remote`
+- [ ] Create a phone Note or Google Sheet with columns:
+  `Company | Role | Link | Date Applied | Follow-up (+6 days) | Status`
+- [ ] Bookmark 15–20 strong openings so you can fire off applications the moment your updated PDFs are exported.
+
+---
+
+### Task 5 — Review Upgraded CV & Cover Letter Copy (10 min Reading)
+
+Keep this ready to paste into your CV editor when you're back at the laptop.
+
+- [ ] **CV Header:**
+  ```text
+  Mohammed Alhariri | Backend Developer
+  moh.alhariri369@gmail.com | +967 782 824 717
+  hariri-dev.com | github.com/Alhariri369 | linkedin.com/in/<your-handle>
+  ```
+
+- [ ] **ATS Skills Block:**
+  ```text
+  Languages: Python, SQL
+  Frameworks: FastAPI, Django, SQLAlchemy, Pydantic
+  Databases & Search: PostgreSQL, Supabase (RLS), SQLite, Redis, FAISS
+  ML & Integrations: ONNX Runtime (INT8), Gemini API, ImageKit, Resend
+  DevOps & Testing: Docker, Git, GitHub Actions (CI/CD), pytest, k6, REST APIs
+  ```
+
+- [ ] **Durrat Tarim (3 CV Bullets):**
+  ```text
+  Durrat Tarim — Arabic-First E-Commerce Catalog & Concierge Platform (durrattarim.com)
+  - Shipped a production RTL Django 6.0 storefront backed by Supabase PostgreSQL with automated RLS hardening, ImageKit CDN, and Resend email delivery.
+  - Designed a recursive-CTE category tree, Decimal SAR-to-YER pricing, Arabic search normalization, Google OAuth/verified accounts, and fail-safe 5xx UUID error logging with a staff /dashboard/logs/ panel.
+  - Built GitHub Actions CI/CD pipelines (Ruff, deploy checks, automated prod migrations) backed by 348 automated tests.
+  ```
+
+- [ ] **Graduation Projects Platform (3 CV Bullets):**
+  ```text
+  Multilingual Research Idea Validator — github.com/Alhariri369/graduation_ideas_analyzer
+  - Engineered an async FastAPI + SQLAlchemy 2.0 backend syncing upstream Supabase records into local SQLite and FAISS (IndexIDMap2 + cosine search) for cross-lingual duplicate detection.
+  - Quantized multilingual MiniLM (ONNX) to INT8 via light-embed/onnxruntime to remove PyTorch bloat and fit within Railway's 1 GB RAM limit, with optional Gemini cloud embeddings and auto-keyword generation.
+  - Load-tested with k6 for 300 concurrent validators and 300-read / 10-write mixed traffic; added live /api/v1/metrics/ RSS/timing telemetry and offline pytest contract tests.
+  ```
+
+- [ ] **Reusable Short Cover Letter / LinkedIn DM (~95 words):**
+  ```text
+  Hi [Name],
+
+  I'm Mohammed, a Backend Developer focused on Python, FastAPI, Django, and PostgreSQL. I noticed [Company] is hiring a [Role] and wanted to share two shipped projects relevant to your stack:
+
+  - Durrat Tarim (https://durrattarim.com): Production Django 6 + Supabase PostgreSQL store with automated RLS, CI/CD, fail-safe 5xx UUID logging, and 348 tests.
+  - Multilingual Idea Validator (https://github.com/Alhariri369/graduation_ideas_analyzer): Async FastAPI + FAISS + INT8 ONNX service load-tested for 300 concurrent reads.
+
+  Portfolio & CV: https://hariri-dev.com
+
+  Happy to share a quick walkthrough or complete a technical task. Thanks for your time!
+
+  Best,
+  Mohammed Alhariri
+  ```
+
+---
+
+## When Back at the Laptop (~30–45 min Wrap-Up)
+
+- [ ] **Re-seed live `hariri-dev.com`** (pulls in BOTH upgraded Durrat Tarim showcase AND `graduation_ideas_analyzer` `repo_url`):
   ```bash
   docker compose exec app python -m app.seed
   ```
-- [ ] Open `https://hariri-dev.com/admin` and upload 3–5 screenshots under **ProjectImage** for `durrat-tarim-retail-app` (English + Arabic `alt` text):
-  1. RTL storefront home & hero banner
-  2. Category hierarchy & compact product grid
-  3. Product detail page (SAR/YER pricing + WhatsApp concierge CTA)
-  4. Staff `/dashboard/` release log & `/dashboard/logs/` 5xx observability panel
-  5. Django Admin (`StoreSettings`, category tree, ticket queue)
-- [ ] Verify `https://hariri-dev.com` displays Durrat Tarim as **Featured** with live URL, GitHub URL, and all 9 skills.
-
-### Step 4 — Rewrite CV, Intern Resume & Cover Letter (Day 2)
-Update all 3 career documents in `E:\Git_files\portfolio\personal-files\` (`Software Engineer CV.pdf`, `Software Engineering Intern Resume.pdf`, `Software Engineer Cover Letter.pdf`).
-
-- [ ] Add clickable header links to every document: `https://hariri-dev.com`, `https://durrattarim.com`, GitHub, and LinkedIn.
-- [ ] Replace the vague 2-line Durrat Tarim entry with concrete shipped metrics:
-  - **Title:** *Durrat Tarim — Arabic-First E-Commerce Catalog & Concierge Platform*
-  - **Proof points:** Django 6.0, Supabase PostgreSQL with automated RLS hardening, recursive CTE category tree, custom ImageKit & Resend backends, fail-safe 5xx UUID `ErrorLog` + staff `/dashboard/logs/`, GitHub Actions CI + automated production migrations, **348 automated tests**.
-- [ ] Add missing ATS keywords explicitly: `SQL`, `REST APIs`, `CI/CD`, `GitHub Actions`, `pytest`, `PostgreSQL`, `Docker`.
-- [ ] Export clean, single-column ATS-friendly PDFs and test every hyperlink.
-
-### Step 5 — Send 50–80 Targeted Remote / MENA Backend Applications (Weeks 1–3)
-Focus on landing interviews and income ASAP with the upgraded package.
-
-- [ ] Send 5–10 targeted applications per day across LinkedIn, Indeed, Wuzzuf, Wellfound, and direct company career pages.
-- [ ] Target Python / Django / FastAPI / Junior Backend / Backend Intern-to-Full-Time remote and MENA roles.
-- [ ] Track applications (company, role, URL, date, status) and follow up once after 5–7 days.
+- [ ] **Verify `https://hariri-dev.com`** shows both projects featured with live/GitHub links, skills, and uploaded screenshots.
+- [ ] **Export 3 updated single-column ATS PDFs** in `E:\Git_files\portfolio\personal-files\` (`Software Engineer CV.pdf`, `Software Engineering Intern Resume.pdf`, `Software Engineer Cover Letter.pdf`) and tap every hyperlink to confirm it opens.
+- [ ] **Send 5–10 targeted applications/day** from your Task 4 bookmarks (goal: **50–80 applications** over 2–3 weeks).
+- [ ] **Follow up once** after 5–7 days on each role.
+- [ ] **Optional (ONLY after applications are rolling):** Add your own JWT auth to `graduation_ideas_analyzer`, or build 1 API-only backend project (or evolve `scholarship-finder`) focused on Redis + Celery/ARQ workers, webhooks, idempotency keys, `SELECT FOR UPDATE` locking, and retry/DLQ.
 
 ---
 
-## Optional Step 6 — Only *After* Applications Are Rolling
+## Completed Archive
 
-Do **not** start this before Steps 1–4 are shipped and Step 5 is underway.
-
-If you want one additional showcase while interviewing, build an **API-only** backend service (minimal/no UI — either standalone or evolved from `scholarship-finder`) focused purely on the remaining backend JD gap:
-- Async job queues & background workers (`Redis` + `Celery` or `ARQ`)
-- Signed webhooks + idempotency keys
-- PostgreSQL row-level locking (`SELECT FOR UPDATE`)
-- Retry backoff & dead-letter queue (DLQ)
-
----
-
-## Completed Archive (Already Shipped)
-
-### `durrat_tarim_django` — Shipped & Permanently Closed (`main` through `ea23610`)
-- **Launch-blocking fixes & auth hardening (`7de3fa1`):** Yemeni + Saudi phone validation (`support/forms.py`), dynamic WhatsApp number from `StoreSettings` (`catalog/whatsapp.py`), POST-only CSRF logout, localized Arabic auth messages, anti-enumeration registration flow, `HTTP_X_FORWARDED_FOR` lockout IP detection, password reset link, strict ImageKit durable storage guard, stdout console logging, canonical empty-state CTA, Docker uploads volume, removed stale `.gz`/`.br` assets & unused deps (`django-storages[s3]`, `@supabase/server`), added `check --deploy` to CI.
-- **Built-in 5xx observability & staff logs (`e8059d6`, `425abd7`):** Fail-safe `ErrorLog` model with correlation UUID + secret scrubbing, `ErrorLoggingMiddleware`, DB-independent `templates/500.html` + `X-Error-ID`, curated Arabic `RELEASE_LOG` + build SHA badge on `/dashboard/`, staff `/dashboard/logs/` (`errors` + `LogEntry` `activity` tabs), `prune_error_logs` management command, Linux CI temp `MEDIA_ROOT` fix.
-- **Final repo cleanup & simplified README (`ea23610`):** Purged 816 unneeded generated/stale tracked files (`staticfiles/`, `static/admin/`, `static/account/`, old docs, `.claude/`), reduced tracked files from **975 to 159**, rewrote `README.md` down to **61 lines**, deleted local untracked junk (`milestone*.md`, `plans/`, `full_plan.md`, `db.sqlite3.bak`).
-- **Final verification:** `ruff check .`, `makemigrations --check --dry-run`, `manage.py check`, `DJANGO_DEBUG=False manage.py check --deploy`, `collectstatic --dry-run`, and **348 / 348 automated tests** all passed.
-
-### `portfolio` — Seed Upgraded (`b76b46f`, `dadd5b9` on `origin/main`)
-- Added `CI/CD` skill, promoted `durrat-tarim-retail-app` to `featured: True` with bilingual copy, live/repo URLs, 9 linked skills, and updated Durrat Tarim experience entry (`pytest`: 25 passed, 1 skipped).
+- **`durrat-tarim-django` (`main` through `ea23610`):** Launch-blocking fixes (`7de3fa1`), built-in 5xx `ErrorLog` + `/dashboard/logs/` + release log + `prune_error_logs` (`e8059d6`, `425abd7`), purged 816 unneeded tracked files & simplified README to 61 lines (`ea23610`). Live at `https://durrattarim.com`. **348 / 348 tests passed.**
+- **`graduation_ideas_analyzer` (`main` at `18a2e6c`):** Untracked `.err`, `papers.db`, `vector_index.faiss`, `.vscode/settings.json`; cleaned `.gitignore`; added `.env.example`; fixed `SyncStatusResponse` schema (`list[int]`), removed dead stub & debug `print`, added `HF_HUB_OFFLINE`/`TRANSFORMERS_OFFLINE` fail-fast check, fixed stale SQLAlchemy identity-map return in `upsert_by_external_id`; rewrote README; fixed all unit & API contract tests (**20 passed, 0 failed** offline). Auth intentionally left untouched for Mohammed to write himself. Pushed to `Alhariri369/graduation_ideas_analyzer`.
+- **GitHub Cleanup (`Alhariri369`):** Updated descriptions, live homepages, and topics on `durrat-tarim-django`, `graduation_ideas_analyzer`, and `portfolio`; privatized 11 homework/beginner repos (public repos: **24 -> 13**).
+- **`portfolio` (`origin/main`):** Upgraded `app/seed.py` for both featured projects (`durrat-tarim-retail-app` + `graduation-projects-platform` `repo_url`); verified `pytest` (**25 passed, 1 skipped**).

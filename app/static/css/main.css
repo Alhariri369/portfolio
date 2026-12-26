@@ -1064,29 +1064,41 @@ dialog.nav-drawer::backdrop {
   }
 }
 
-/* Paired Education & Certificates */
+/* Paired Education & Certificates (equal-height side-by-side panels) */
 .credentials-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(2rem, 5vw, 3.5rem);
-  align-items: start;
+  gap: 1.5rem;
+  align-items: stretch;
 }
 
-.credential-col {
+.credential-panel {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.75rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
   min-width: 0;
+}
+
+.credential-panel-title {
+  font-size: 1.25rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--hairline);
 }
 
 .credential-list {
   display: grid;
-  gap: 0.9rem;
+  gap: 1.1rem;
 }
 
-.credential-card {
-  background: var(--surface);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-lg);
-  padding: 1.25rem 1.4rem;
-  box-shadow: var(--shadow-sm);
+.credential-entry {
+  border-inline-start: 2px solid var(--hairline);
+  padding-inline-start: 1rem;
+  min-width: 0;
 }
 
 .credential-dates {
@@ -1124,9 +1136,13 @@ dialog.nav-drawer::backdrop {
   flex: 1 1 12rem;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 640px) {
   .credentials-grid {
     grid-template-columns: 1fr;
+  }
+
+  .credential-panel {
+    padding: 1.25rem 1.35rem;
   }
 }
 

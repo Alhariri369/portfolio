@@ -48,14 +48,12 @@
 
 <section class="section reveal" id="credentials">
   <div class="container credentials-grid">
-    <div class="credential-col" id="education">
-      <div class="section-head section-head--compact">
-        <h2 class="section-title section-title--sub">{{ t('section.education') }}</h2>
-      </div>
+    <div class="credential-panel" id="education">
+      <h2 class="credential-panel-title">{{ t('section.education') }}</h2>
       <ol class="credential-list">
         {% for edu in education %}
           {% set edu_description = pick(edu, 'description') %}
-          <li class="credential-card">
+          <li class="credential-entry">
             <p class="credential-dates mono tabular-nums">{{ format_date(edu.start_date) }} – {{ format_date(edu.end_date) }}</p>
             <h3 class="credential-name">{{ pick(edu, 'degree') }}</h3>
             <p class="credential-meta">{{ pick(edu, 'institution') }}{% if edu.field_en or edu.field_ar %} · {{ pick(edu, 'field') }}{% endif %}</p>
@@ -65,13 +63,11 @@
       </ol>
     </div>
 
-    <div class="credential-col" id="certificates">
-      <div class="section-head section-head--compact">
-        <h2 class="section-title section-title--sub">{{ t('section.certificates') }}</h2>
-      </div>
+    <div class="credential-panel" id="certificates">
+      <h2 class="credential-panel-title">{{ t('section.certificates') }}</h2>
       <ul class="credential-list">
         {% for cert in certificates %}
-          <li class="credential-card cert-row">
+          <li class="credential-entry cert-row">
             <div class="cert-text">
               <p class="credential-dates mono tabular-nums">{{ pick(cert, 'issuer') }}{% if cert.issue_date %} · {{ cert.issue_date.year }}{% endif %}</p>
               <h3 class="credential-name">{{ pick(cert, 'name') }}</h3>

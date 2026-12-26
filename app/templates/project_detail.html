@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "partials/macros.html" import description %}
 
 {% block content %}
 <article class="project-detail">
@@ -20,27 +21,29 @@
       </ol>
     </nav>
 
-    <a class="back-link mono" href="{{ home_path }}#projects"><span aria-hidden="true">{{ '→' if lang == 'ar' else '←' }}</span> {{ t('projects.back') }}</a>
-
     <header class="project-header">
-      <div class="project-meta">
-        {% if project.featured %}<span class="tag tag--featured">{{ t('projects.featured') }}</span>{% endif %}
-      </div>
+      {% if project.featured %}
+        <div class="project-meta">
+          <span class="tag tag--featured">{{ t('projects.featured') }}</span>
+        </div>
+      {% endif %}
       <h1 class="project-title">{{ pick(project, 'title') }}</h1>
       <p class="project-summary">{{ pick(project, 'summary') }}</p>
       {% if project.skills %}
-        <ul class="chip-list mono">
-          {% for skill in project.skills %}<li class="chip">{{ pick(skill, 'name') }}</li>{% endfor %}
+        <ul class="tech-list mono">
+          {% for skill in project.skills %}<li class="tech-item">{{ pick(skill, 'name') }}</li>{% endfor %}
         </ul>
       {% endif %}
-      <div class="project-links">
-        {% if project.repo_url %}
-          <a class="btn" href="{{ project.repo_url }}" target="_blank" rel="noopener">{{ t('projects.repo') }}</a>
-        {% endif %}
-        {% if project.live_url %}
-          <a class="btn btn--primary" href="{{ project.live_url }}" target="_blank" rel="noopener">{{ t('projects.live') }}</a>
-        {% endif %}
-      </div>
+      {% if project.repo_url or project.live_url %}
+        <div class="project-links">
+          {% if project.live_url %}
+            <a class="btn btn--primary" href="{{ project.live_url }}" target="_blank" rel="noopener">{{ t('projects.live') }}</a>
+          {% endif %}
+          {% if project.repo_url %}
+            <a class="btn" href="{{ project.repo_url }}" target="_blank" rel="noopener">{{ t('projects.repo') }}</a>
+          {% endif %}
+        </div>
+      {% endif %}
     </header>
 
     {% if project.images %}
@@ -62,14 +65,7 @@
 
     <section class="project-description" aria-labelledby="project-overview-heading">
       <h2 id="project-overview-heading" class="project-subheading">{{ t('projects.overview') }}</h2>
-      {% set lines = (pick(project, 'description') or '').split('\n') | select | list %}
-      {% if lines and lines[0].startswith('- ') %}
-        <ul class="bullets">
-          {% for line in lines %}<li>{{ line[2:] }}</li>{% endfor %}
-        </ul>
-      {% else %}
-        {% for line in lines %}<p>{{ line }}</p>{% endfor %}
-      {% endif %}
+      {{ description(pick(project, 'description')) }}
     </section>
 
     {% if related_projects %}

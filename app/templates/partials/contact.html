@@ -1,0 +1,62 @@
+<section class="section section--surface reveal" id="contact">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">{{ t('contact.title') }}</h2>
+      <p class="contact-intro">{{ t('contact.intro') }}</p>
+    </div>
+
+    {% if sent %}
+      <div class="alert alert--success" role="status">{{ t('contact.success') }}</div>
+    {% endif %}
+    {% if form_errors %}
+      <div class="alert alert--error" role="alert">{{ t('contact.error_generic') }}</div>
+    {% endif %}
+
+    <div class="contact-layout">
+      <form class="contact-form" method="post" action="{{ contact_action }}" novalidate>
+        <input type="hidden" name="loaded_at" value="{{ loaded_at }}">
+        <div class="hp-field" aria-hidden="true">
+          <label class="sr-only" for="website">{{ t('contact.website_label') }}</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="name">{{ t('contact.name') }}</label>
+            <input id="name" name="name" type="text" autocomplete="name" value="{{ form_data.get('name', '') }}" placeholder="{{ t('contact.name_placeholder') }}" required maxlength="100" {% if 'name' in form_errors %}aria-invalid="true" aria-describedby="name-error" class="is-invalid"{% endif %}>
+            {% if 'name' in form_errors %}<p id="name-error" class="field-error">{{ t(form_errors['name']) }}</p>{% endif %}
+          </div>
+
+          <div class="field">
+            <label for="email">{{ t('contact.email') }}</label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" value="{{ form_data.get('email', '') }}" placeholder="{{ t('contact.email_placeholder') }}" required maxlength="254" {% if 'email' in form_errors %}aria-invalid="true" aria-describedby="email-error" class="is-invalid"{% endif %}>
+            {% if 'email' in form_errors %}<p id="email-error" class="field-error">{{ t(form_errors['email']) }}</p>{% endif %}
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="subject">{{ t('contact.subject') }}</label>
+          <input id="subject" name="subject" type="text" autocomplete="off" value="{{ form_data.get('subject', '') }}" placeholder="{{ t('contact.subject_placeholder') }}" maxlength="200" {% if 'subject' in form_errors %}aria-invalid="true" aria-describedby="subject-error" class="is-invalid"{% endif %}>
+          {% if 'subject' in form_errors %}<p id="subject-error" class="field-error">{{ t(form_errors['subject']) }}</p>{% endif %}
+        </div>
+
+        <div class="field">
+          <label for="message">{{ t('contact.message') }}</label>
+          <textarea id="message" name="message" rows="5" placeholder="{{ t('contact.message_placeholder') }}" required maxlength="5000" {% if 'message' in form_errors %}aria-invalid="true" aria-describedby="message-error" class="is-invalid"{% endif %}>{{ form_data.get('message', '') }}</textarea>
+          {% if 'message' in form_errors %}<p id="message-error" class="field-error">{{ t(form_errors['message']) }}</p>{% endif %}
+        </div>
+
+        <button type="submit" class="btn btn--primary">{{ t('contact.send') }}</button>
+      </form>
+
+      <aside class="contact-info">
+        <p class="contact-info-title mono">{{ t('contact.direct') }}</p>
+        <ul class="contact-links">
+          {% if profile and profile.email %}<li><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></li>{% endif %}
+          {% if profile and profile.phone %}<li><a href="tel:{{ profile.phone }}" dir="ltr">{{ profile.phone }}</a></li>{% endif %}
+          {% for link in socials %}<li><a href="{{ link.url }}" target="_blank" rel="me noopener">{{ link.platform }}</a></li>{% endfor %}
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>

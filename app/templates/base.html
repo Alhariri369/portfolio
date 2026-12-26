@@ -1,8 +1,7 @@
 <!doctype html>
+{% set vq = ('?v=' ~ static_v) if static_v else '' %}
 <html lang="{{ lang }}" dir="{{ 'rtl' if lang == 'ar' else 'ltr' }}">
 <head>
-  {% set vq = ('?v=' ~ static_v) if static_v else '' %}
-  {% set resolved_og_alt = og_image_alt or t('og.image_alt') %}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="content-language" content="{{ lang }}">
@@ -19,163 +18,20 @@
   <link rel="alternate" hreflang="x-default" href="{{ alternate_en }}">
     {% endif %}
   {% endblock %}
-  <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt">
-  <meta property="og:type" content="{{ og_type }}">
-  <meta property="og:title" content="{{ title }}">
-  <meta property="og:description" content="{{ meta_description }}">
-  <meta property="og:image" content="{{ og_image }}">
-  {% if og_image_width %}<meta property="og:image:width" content="{{ og_image_width }}">{% endif %}
-  {% if og_image_height %}<meta property="og:image:height" content="{{ og_image_height }}">{% endif %}
-  <meta property="og:image:alt" content="{{ resolved_og_alt }}">
-  {% if not noindex %}<meta property="og:url" content="{{ canonical }}">{% endif %}
-  <meta property="og:locale" content="{{ 'ar_YE' if lang == 'ar' else 'en_US' }}">
-  <meta property="og:locale:alternate" content="{{ 'en_US' if lang == 'ar' else 'ar_YE' }}">
-  <meta property="og:site_name" content="{{ site_name }}">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{ title }}">
-  <meta name="twitter:description" content="{{ meta_description }}">
-  <meta name="twitter:image" content="{{ og_image }}">
-  <meta name="twitter:image:alt" content="{{ resolved_og_alt }}">
-  <link rel="icon" type="image/svg+xml" href="/static/img/favicon.svg{{ vq }}">
-  <link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicon.png{{ vq }}">
-  <link rel="apple-touch-icon" sizes="180x180" href="/static/img/apple-touch-icon.png{{ vq }}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  {% if lang == 'ar' %}
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
-  {% else %}
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
-  {% endif %}
-  <link rel="stylesheet" href="/static/css/main.css{{ vq }}">
-  {% if jsonld %}
-  <script type="application/ld+json">{{ jsonld | tojson }}</script>
-  {% endif %}
-  {% if cf_analytics_token %}
-  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ cf_analytics_token }}"}'></script>
-  {% endif %}
+  {% include "partials/head.html" %}
   {% block head %}{% endblock %}
 </head>
 <body>
   <a class="skip-link" href="#main">{{ t('skip_to_content') }}</a>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="{{ home_path }}" aria-label="{{ t('brand.home_label') }}">
-        <svg
-          class="brand-logo"
-          xmlns="http://www.w3.org/2000/svg"
-          width="210"
-          height="73"
-          viewBox="0 0 344 120"
-          fill="none"
-          aria-hidden="true"
-        >
-          <defs>
-            <linearGradient id="brand-mark" x1="8" y1="112" x2="112" y2="8" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stop-color="#064E3B"/>
-              <stop offset="1" stop-color="#172554"/>
-            </linearGradient>
-      
-            <linearGradient id="brand-accent" x1="20" y1="60" x2="100" y2="60" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stop-color="#D9F99D"/>
-              <stop offset="1" stop-color="#ECFCCB"/>
-            </linearGradient>
-          </defs>
-      
-          <!-- Icon -->
-          <rect
-            x="8"
-            y="8"
-            width="104"
-            height="104"
-            rx="26"
-            fill="url(#brand-mark)"
-          />
-      
-          <path
-            d="M29 43L17 60L29 77"
-            stroke="url(#brand-accent)"
-            stroke-width="5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-      
-          <path
-            d="M91 43L103 60L91 77"
-            stroke="url(#brand-accent)"
-            stroke-width="5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-      
-          <path
-            d="M38 43V77M38 60H54M54 43V77"
-            stroke="#F8FAFC"
-            stroke-width="6"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-      
-          <path
-            d="M66 43V77H74C83 77 87 70 87 60C87 50 83 43 74 43H66Z"
-            stroke="#F8FAFC"
-            stroke-width="6"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-      
-          <!-- Wordmark -->
-          <text
-            x="136"
-            y="65"
-            font-family="Manrope, Inter, ui-sans-serif, system-ui, sans-serif"
-            font-size="35"
-            font-weight="700"
-            letter-spacing="-1.1"
-            fill="#0F172A"
-          >
-            hariri<tspan fill="url(#brand-mark)">-dev</tspan>
-          </text>
-        </svg>
-      </a>
-
-      <nav class="site-nav" id="site-nav" aria-label="{{ t('nav.menu') }}">
-        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
-          <span class="nav-toggle-label">{{ t('nav.menu') }}</span>
-          <span class="nav-toggle-icon" aria-hidden="true"></span>
-        </button>
-        <ul class="nav-menu" id="nav-menu">
-          <li><a href="{{ home_path }}#about">{{ t('nav.about') }}</a></li>
-          <li><a href="{{ home_path }}#skills">{{ t('nav.skills') }}</a></li>
-          <li><a href="{{ home_path }}#experience">{{ t('nav.experience') }}</a></li>
-          <li><a href="{{ home_path }}#education">{{ t('nav.education') }}</a></li>
-          <li><a href="{{ home_path }}#certificates">{{ t('nav.certificates') }}</a></li>
-          <li><a href="{{ home_path }}#projects">{{ t('nav.projects') }}</a></li>
-          {% if has_testimonials or testimonials %}
-          <li><a href="{{ home_path }}#testimonials">{{ t('nav.testimonials') }}</a></li>
-          {% endif %}
-          <li><a href="{{ home_path }}#contact">{{ t('nav.contact') }}</a></li>
-          <li class="nav-lang">
-            <a href="{{ switch_url }}" hreflang="{{ 'ar' if lang == 'en' else 'en' }}" lang="{{ 'ar' if lang == 'en' else 'en' }}">
-              {% if lang == 'en' %}{{ t('lang.ar') }}{% else %}{{ t('lang.en') }}{% endif %}
-            </a>
-          </li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+  {% include "partials/header.html" %}
 
   <main id="main">
     {% block content %}{% endblock %}
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p class="footer-note mono">© {{ pick(profile, 'name') or site_name }} · {{ t('footer.rights') }}</p>
-      <p class="footer-built mono">{{ t('footer.built_with') }} · <a href="/llms.txt">{{ t('footer.llms') }}</a></p>
-    </div>
-  </footer>
+  {% include "partials/footer.html" %}
 
-  <script src="/static/js/main.js{{ ('?v=' ~ static_v) if static_v else '' }}" defer></script>
+  <script src="/static/js/main.js{{ vq }}" defer></script>
 </body>
 </html>

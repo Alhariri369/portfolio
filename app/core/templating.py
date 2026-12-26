@@ -2,12 +2,14 @@
 from __future__ import annotations
 
 import hashlib
+import re
 from pathlib import Path
 from typing import Any
 
 from fastapi import Request
 from fastapi.responses import Response
 from fastapi.templating import Jinja2Templates
+from markupsafe import Markup, escape
 
 from app.core.config import APP_DIR, CF_ANALYTICS_TOKEN, SITE_URL
 from app.core.i18n import _current_lang, get_lang, pick, pick_localized, t, translate
@@ -60,11 +62,21 @@ def format_date(value: Any, lang: str | None = None) -> str:
     return value.strftime("%b %Y")
 
 
+_INLINE_CODE_RE = re.compile(r"`([^`]+)`")
+
+
+def render_inline_code(value: Any) -> Markup:
+    """Escape text and convert inline Markdown backticks into <code> tags."""
+    escaped = str(escape(str(value or "")))
+    return Markup(_INLINE_CODE_RE.sub(r"<code>\1</code>", escaped))
+
+
 templates.env.globals["t"] = t
 templates.env.globals["pick"] = pick
 templates.env.globals["asset_url"] = asset_url
 templates.env.globals["project_url"] = project_url
 templates.env.globals["format_date"] = format_date
+templates.env.filters["inline_code"] = render_inline_code
 
 
 def static_version() -> str:

@@ -1,0 +1,156 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{{ home_path }}" aria-label="{{ t('brand.home_label') }}">
+      <svg
+        class="brand-logo"
+        xmlns="http://www.w3.org/2000/svg"
+        width="210"
+        height="73"
+        viewBox="0 0 344 120"
+        fill="none"
+        dir="ltr"
+        direction="ltr"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <defs>
+          <linearGradient id="brand-mark" x1="8" y1="112" x2="112" y2="8" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#064E3B"/>
+            <stop offset="1" stop-color="#172554"/>
+          </linearGradient>
+
+          <linearGradient id="brand-accent" x1="20" y1="60" x2="100" y2="60" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#D9F99D"/>
+            <stop offset="1" stop-color="#ECFCCB"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Icon -->
+        <rect
+          x="8"
+          y="8"
+          width="104"
+          height="104"
+          rx="26"
+          fill="url(#brand-mark)"
+        />
+
+        <path
+          d="M29 43L17 60L29 77"
+          stroke="url(#brand-accent)"
+          stroke-width="5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+        <path
+          d="M91 43L103 60L91 77"
+          stroke="url(#brand-accent)"
+          stroke-width="5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+        <path
+          d="M38 43V77M38 60H54M54 43V77"
+          stroke="#F8FAFC"
+          stroke-width="6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+        <path
+          d="M66 43V77H74C83 77 87 70 87 60C87 50 83 43 74 43H66Z"
+          stroke="#F8FAFC"
+          stroke-width="6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+        <!-- Wordmark -->
+        <text
+          x="136"
+          y="65"
+          direction="ltr"
+          unicode-bidi="isolate"
+          font-family="Manrope, Inter, ui-sans-serif, system-ui, sans-serif"
+          font-size="35"
+          font-weight="700"
+          letter-spacing="-1.1"
+          fill="#0F172A"
+        >
+          hariri<tspan fill="url(#brand-mark)">-dev</tspan>
+        </text>
+      </svg>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="{{ t('nav.menu') }}">
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="{{ home_path }}#projects">{{ t('nav.projects') }}</a></li>
+        <li><a href="{{ home_path }}#experience">{{ t('nav.experience') }}</a></li>
+        <li><a href="{{ home_path }}#skills">{{ t('nav.skills') }}</a></li>
+        {% if has_testimonials or testimonials %}
+        <li><a href="{{ home_path }}#testimonials">{{ t('nav.testimonials') }}</a></li>
+        {% endif %}
+        <li><a href="{{ home_path }}#contact">{{ t('nav.contact') }}</a></li>
+        <li class="nav-lang">
+          <a href="{{ switch_url }}" hreflang="{{ 'ar' if lang == 'en' else 'en' }}" lang="{{ 'ar' if lang == 'en' else 'en' }}">
+            {% if lang == 'en' %}{{ t('lang.ar') }}{% else %}{{ t('lang.en') }}{% endif %}
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="header-mobile-actions">
+      <a class="header-lang-mobile" href="{{ switch_url }}" hreflang="{{ 'ar' if lang == 'en' else 'en' }}" lang="{{ 'ar' if lang == 'en' else 'en' }}">
+        {% if lang == 'en' %}{{ t('lang.ar') }}{% else %}{{ t('lang.en') }}{% endif %}
+      </a>
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="nav-drawer"
+        aria-haspopup="dialog"
+        aria-label="{{ t('nav.menu') }}"
+      >
+        <svg class="nav-toggle-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <line x1="4" y1="7" x2="20" y2="7"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+        <span class="nav-toggle-label">{{ t('nav.menu') }}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog class="nav-drawer" id="nav-drawer" closedby="any" aria-label="{{ t('nav.menu') }}">
+  <div class="nav-drawer-inner">
+    <div class="nav-drawer-head">
+      <span class="nav-drawer-title mono">{{ t('nav.menu') }}</span>
+      <button class="nav-close" id="nav-close" type="button" aria-label="{{ t('nav.close') }}" autofocus>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <nav class="nav-drawer-nav" aria-label="{{ t('nav.menu') }}">
+      <ul class="nav-drawer-list">
+        <li><a class="nav-drawer-link" href="{{ home_path }}#projects">{{ t('nav.projects') }}</a></li>
+        <li><a class="nav-drawer-link" href="{{ home_path }}#experience">{{ t('nav.experience') }}</a></li>
+        <li><a class="nav-drawer-link" href="{{ home_path }}#skills">{{ t('nav.skills') }}</a></li>
+        {% if has_testimonials or testimonials %}
+        <li><a class="nav-drawer-link" href="{{ home_path }}#testimonials">{{ t('nav.testimonials') }}</a></li>
+        {% endif %}
+        <li><a class="nav-drawer-link" href="{{ home_path }}#contact">{{ t('nav.contact') }}</a></li>
+      </ul>
+      <div class="nav-drawer-footer">
+        <a class="nav-drawer-lang" href="{{ switch_url }}" hreflang="{{ 'ar' if lang == 'en' else 'en' }}" lang="{{ 'ar' if lang == 'en' else 'en' }}">
+          {% if lang == 'en' %}{{ t('lang.ar') }}{% else %}{{ t('lang.en') }}{% endif %}
+        </a>
+      </div>
+    </nav>
+  </div>
+</dialog>

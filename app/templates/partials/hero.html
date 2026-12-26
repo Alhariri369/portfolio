@@ -1,0 +1,67 @@
+{% set display_name = pick(profile, 'name') or 'Mohammed Alhariri' %}
+<section class="hero" id="hero">
+  {% if profile and profile.banner_url %}
+    <div class="hero-banner" style="background-image: url('{{ asset_url(profile.banner_url) }}')" aria-hidden="true"></div>
+  {% endif %}
+  <div class="container hero-grid">
+    <div class="hero-main">
+      <div class="hero-identity{% if profile and profile.avatar_url %} hero-identity--with-avatar{% endif %}">
+        {% if profile and profile.avatar_url %}
+          <img class="hero-avatar" src="{{ asset_url(profile.avatar_url) }}" alt="{{ display_name }}" width="88" height="88" fetchpriority="high" decoding="async">
+        {% endif %}
+        <div class="hero-heading">
+          <h1 class="hero-name">{{ display_name }}</h1>
+          <p class="hero-role">{{ pick(profile, 'title') }}</p>
+        </div>
+      </div>
+
+      <p class="hero-summary" id="about">{{ pick(profile, 'summary') or pick(profile, 'tagline') }}</p>
+
+      <div class="hero-ctas">
+        <a class="btn btn--primary" href="#contact">{{ t('hero.get_in_touch') }}</a>
+        {% if profile and profile.github_url %}
+          <a class="btn" href="{{ profile.github_url }}" target="_blank" rel="me noopener">{{ t('hero.github') }}</a>
+        {% endif %}
+        {% if profile and profile.resume_pdf_url %}
+          <a class="btn" href="{{ asset_url(profile.resume_pdf_url) }}" target="_blank" rel="noopener">{{ t('hero.resume') }}</a>
+        {% endif %}
+      </div>
+
+      <p class="hero-meta">
+        {% if profile and (profile.location_en or profile.location_ar) %}
+          <span>{{ t('hero.location') }} <strong>{{ pick(profile, 'location') }}</strong></span>
+          <span class="hero-meta-sep" aria-hidden="true">·</span>
+        {% endif %}
+        <span>{{ t('hero.availability') }}</span>
+      </p>
+    </div>
+
+    <aside class="snapshot-card" aria-labelledby="snapshot-heading">
+      <div class="snapshot-head">
+        <h2 class="snapshot-title mono" id="snapshot-heading">{{ t('hero.snapshot_title') }}</h2>
+      </div>
+      <dl class="snapshot-list">
+        <div class="snapshot-row">
+          <dt class="snapshot-key mono">{{ t('hero.snapshot_stack_label') }}</dt>
+          <dd class="snapshot-val">{{ t('hero.snapshot_stack_value') }}</dd>
+        </div>
+        <div class="snapshot-row">
+          <dt class="snapshot-key mono">{{ t('hero.snapshot_load_label') }}</dt>
+          <dd class="snapshot-val tabular-nums">{{ t('hero.snapshot_load_value') }}</dd>
+        </div>
+        <div class="snapshot-row">
+          <dt class="snapshot-key mono">{{ t('hero.snapshot_ai_label') }}</dt>
+          <dd class="snapshot-val tabular-nums">{{ t('hero.snapshot_ai_value') }}</dd>
+        </div>
+        <div class="snapshot-row">
+          <dt class="snapshot-key mono">{{ t('hero.snapshot_quality_label') }}</dt>
+          <dd class="snapshot-val tabular-nums">{{ t('hero.snapshot_quality_value') }}</dd>
+        </div>
+        <div class="snapshot-row">
+          <dt class="snapshot-key mono">{{ t('hero.snapshot_recovery_label') }}</dt>
+          <dd class="snapshot-val snapshot-val--accent tabular-nums">{{ t('hero.snapshot_recovery_value') }}</dd>
+        </div>
+      </dl>
+    </aside>
+  </div>
+</section>

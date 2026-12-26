@@ -1,0 +1,14 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-meta">
+      <p class="footer-note mono">© {{ pick(profile, 'name') or site_name }} · {{ t('footer.rights') }}</p>
+      <p class="footer-built mono">{{ t('footer.built_with') }} · <a href="/llms.txt">{{ t('footer.llms') }}</a></p>
+    </div>
+    <nav class="footer-nav" aria-label="{{ t('nav.menu') }}">
+      <a href="{{ home_path }}#projects">{{ t('nav.projects') }}</a>
+      <a href="{{ home_path }}#experience">{{ t('nav.experience') }}</a>
+      <a href="{{ home_path }}#skills">{{ t('nav.skills') }}</a>
+      <a href="{{ home_path }}#contact">{{ t('nav.contact') }}</a>
+    </nav>
+  </div>
+</footer>

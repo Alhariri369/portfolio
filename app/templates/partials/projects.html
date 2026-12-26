@@ -1,0 +1,76 @@
+<section class="section section--surface reveal" id="projects">
+  <div class="container">
+    <div class="section-head section-head--row">
+      <h2 class="section-title">{{ t('section.projects') }}</h2>
+      {% if profile and profile.github_url %}
+        <a class="section-link" href="{{ profile.github_url }}" target="_blank" rel="me noopener">
+          <span>{{ t('projects.all_repos') }}</span>
+          <span class="dir-arrow" aria-hidden="true">{{ '←' if lang == 'ar' else '→' }}</span>
+        </a>
+      {% endif %}
+    </div>
+
+    <div class="projects-grid">
+      {% for project in projects %}
+        {% set image = project.images | first %}
+        <article class="project-card">
+          {% if image %}
+            <div class="project-thumb" aria-hidden="true">
+              <img src="{{ asset_url(image.url) }}" alt="" width="640" height="360" loading="lazy" decoding="async">
+            </div>
+          {% else %}
+            <div class="project-card-bar">
+              {% if project.featured %}
+                <span class="tag tag--featured">{{ t('projects.featured') }}</span>
+              {% else %}
+                <span class="tag">{{ t('breadcrumb.projects') }}</span>
+              {% endif %}
+              {% if project.live_url %}
+                <span class="project-host mono">{{ project.live_url | replace('https://', '') | replace('http://', '') | replace('www.', '') }}</span>
+              {% endif %}
+            </div>
+          {% endif %}
+          <div class="project-body">
+            {% if image and project.featured %}
+              <div class="project-meta">
+                <span class="tag tag--featured">{{ t('projects.featured') }}</span>
+              </div>
+            {% endif %}
+            <h3 class="project-title"><a href="{{ project_url(project.slug) }}">{{ pick(project, 'title') }}</a></h3>
+            <p class="project-summary">{{ pick(project, 'summary') }}</p>
+            {% if project.skills %}
+              <ul class="tech-list mono">
+                {% for skill in project.skills %}<li class="tech-item">{{ pick(skill, 'name') }}</li>{% endfor %}
+              </ul>
+            {% endif %}
+            <p class="project-card-cta" aria-hidden="true">
+              <span>{{ t('projects.view_case_study') }}</span>
+              <span class="dir-arrow">{{ '←' if lang == 'ar' else '→' }}</span>
+            </p>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if testimonials %}
+<section class="section reveal" id="testimonials">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">{{ t('section.testimonials') }}</h2>
+    </div>
+    <ul class="testimonials-grid">
+      {% for item in testimonials %}
+        <li class="testimonial">
+          <blockquote class="testimonial-text">{{ pick(item, 'text') }}</blockquote>
+          <footer class="testimonial-footer">
+            <p class="testimonial-author">{{ pick(item, 'author') }}</p>
+            <p class="testimonial-role mono">{{ pick(item, 'role') }}</p>
+          </footer>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}

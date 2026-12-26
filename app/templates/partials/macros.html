@@ -1,0 +1,10 @@
+{% macro description(value) -%}
+  {% set lines = (value or '').splitlines() | map('trim') | select | list %}
+  {% if lines and lines[0].startswith('- ') %}
+    <ul class="bullets">
+      {% for line in lines %}<li>{{ (line[2:] if line.startswith('- ') else line) | inline_code }}</li>{% endfor %}
+    </ul>
+  {% else %}
+    {% for line in lines %}<p>{{ line | inline_code }}</p>{% endfor %}
+  {% endif %}
+{%- endmacro %}

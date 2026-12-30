@@ -16,7 +16,7 @@
         <article class="project-card">
           {% if image %}
             <div class="project-thumb" aria-hidden="true">
-              <img src="{{ asset_url(image.url) }}" alt="" width="640" height="360" loading="lazy" decoding="async">
+              <img src="{{ asset_url(image.url) }}" alt="" width="640" height="360"{% if loop.first %} fetchpriority="high"{% elif loop.index > 2 %} loading="lazy"{% endif %} decoding="async">
             </div>
           {% else %}
             <div class="project-card-bar">

@@ -1,6 +1,8 @@
 """HTTP middleware: admin auth, canonical redirects, request language, and headers."""
 from __future__ import annotations
 
+import time
+
 from fastapi import Request
 from fastapi.responses import RedirectResponse, Response
 
@@ -8,6 +10,7 @@ from app.admin import verify_basic_auth
 from app.core.config import CANONICAL_HOST, SITE_URL
 from app.core.i18n import _current_lang, get_lang
 from app.core.templating import normalize_path
+from app.queries import clear_portfolio_cache
 
 _LOCAL_HOSTS = frozenset({"", "localhost", "127.0.0.1", "testserver"})
 
@@ -72,7 +75,9 @@ def _apply_cache_and_robot_headers(request: Request, response: Response) -> None
         response.headers["X-Robots-Tag"] = "noindex, nofollow"
         response.headers["Cache-Control"] = "no-store"
     elif path.startswith("/static"):
-        response.headers["Cache-Control"] = "public, max-age=2592000"
+        response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+        response.headers["Vercel-CDN-Cache-Control"] = "public, s-maxage=31536000, immutable"
+        response.headers["CDN-Cache-Control"] = "public, s-maxage=31536000, immutable"
     elif response.status_code in (404, 429):
         response.headers.setdefault("X-Robots-Tag", "noindex, nofollow")
         response.headers["Cache-Control"] = "no-store"
@@ -84,7 +89,13 @@ def _apply_cache_and_robot_headers(request: Request, response: Response) -> None
         and "sent" not in request.query_params
     ):
         response.headers.setdefault(
-            "Cache-Control", "public, max-age=300, stale-while-revalidate=3600"
+            "Cache-Control", "public, max-age=300, stale-while-revalidate=86400"
+        )
+        response.headers.setdefault(
+            "Vercel-CDN-Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400"
+        )
+        response.headers.setdefault(
+            "CDN-Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400"
         )
     else:
         response.headers.setdefault("Cache-Control", "no-store")
@@ -92,6 +103,7 @@ def _apply_cache_and_robot_headers(request: Request, response: Response) -> None
 
 async def app_middleware(request: Request, call_next):
     path = request.url.path
+    start = time.perf_counter()
 
     if path.startswith("/admin"):
         early = _handle_admin_request(request)
@@ -108,6 +120,11 @@ async def app_middleware(request: Request, call_next):
     finally:
         _current_lang.reset(token)
 
+    if path.startswith("/admin") and request.method not in ("GET", "HEAD"):
+        clear_portfolio_cache()
+
+    duration_ms = (time.perf_counter() - start) * 1000.0
+    response.headers.setdefault("Server-Timing", f"app;dur={duration_ms:.1f}")
     _apply_security_headers(response)
     _apply_cache_and_robot_headers(request, response)
     return response
